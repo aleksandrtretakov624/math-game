@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математический тренажер</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f0f2f5; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; width: 300px; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #0056b3; }
+        input { padding: 10px; width: 80px; font-size: 18px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; text-align: center; }
+        .question { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .message { margin-top: 10px; font-weight: bold; }
+        .mode-buttons { margin-bottom: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div id="menu">
+        <h2>Выбери режим:</h2>
+        <div class="mode-buttons">
+            <button onclick="startGame('mult')">Таблица умножения</button>
+            
+
+            <button onclick="startGame('sqrt')">Корни</button>
+        </div>
+    </div>
+
+    <div id="game" class="hidden">
+        <div class="question" id="question"></div>
+        <input type="number" id="answerInput" placeholder="?">
+        
+
+        <button onclick="checkAnswer()">Проверить</button>
+        <div id="message" class="message"></div>
+        
+
+        <button style="background: #6c757d;" onclick="showMenu()">Назад</button>
+    </div>
+</div>
+
+<script>
+    let currentMode = '';
+    let correctAnswer = 0;
+
+    function startGame(mode) {
+        currentMode = mode;
+        document.getElementById('menu').classList.add('hidden');
+        document.getElementById('game').classList.remove('hidden');
+        generateQuestion();
+    }
+
+    function showMenu() {
+        document.getElementById('menu').classList.remove('hidden');
+        document.getElementById('game').classList.add('hidden');
+        document.getElementById('message').innerText = '';
+    }
+
+    function generateQuestion() {
+        const qElem = document.getElementById('question');
+        const input = document.getElementById('answerInput');
+        input.value = '';
+        input.focus();
+        document.getElementById('message').innerText = '';
+
+        if (currentMode === 'mult') {
+            let a = Math.floor(Math.random() * 8) + 2;
+            let b = Math.floor(Math.random() * 8) + 2;
+            correctAnswer = a * b;
+            qElem.innerText = `${a} × ${b} = ?`;
+        } else {
+            let num = Math.floor(Math.random() * 14) + 2; // от 2 до 15
+            correctAnswer = num;
+            qElem.innerText = `√${num * num} = ?`;
+        }
+    }
+
+    function checkAnswer() {
+        const userAnswer = parseInt(document.getElementById('answerInput').value);
+        const msg = document.getElementById('message');
+
+        if (userAnswer === correctAnswer) {
+            msg.innerText = "Правильно! 🎉";
+            msg.style.color = "green";
+            setTimeout(generateQuestion, 1000);
+        } else {
+            msg.innerText = "Ошибка! Попробуй еще раз.";
+            msg.style.color = "red";
+        }
+    }
+
+    // Позволяет нажимать Enter для проверки
+    document.getElementById('answerInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') checkAnswer();
+    });
+</script>
+
+</body>
+</html>
